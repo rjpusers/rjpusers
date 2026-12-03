@@ -1,0 +1,6 @@
+# rendered output
+/slides.html
+/slides_files/
+/.quarto/
+
+**/*.quarto_ipynb

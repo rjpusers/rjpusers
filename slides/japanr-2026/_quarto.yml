@@ -1,0 +1,4 @@
+# The deck is its own Quarto project so that it does not inherit the website
+# settings of the repository root (and picks up _brand.yml in this folder).
+project:
+  type: default

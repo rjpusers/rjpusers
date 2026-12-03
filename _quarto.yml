@@ -3,6 +3,7 @@ project:
   render: 
     - "*.qmd"
     - "!README.md"
+    - "!slides/"
 
 lang: "ja"
 

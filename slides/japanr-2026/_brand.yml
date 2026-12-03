@@ -1,0 +1,53 @@
+meta:
+  name:
+    short: uribo slides
+    full: uribo slide style
+  link: https://uribo.github.io/
+
+# Tokens of the personal slide style. The rules behind them live in
+# 3_Resources/notes/slide-style.md; the visual reference is the specimen page
+# linked there. Slides keep one fixed (light) palette: a projected slide does
+# not follow the viewer's color scheme.
+color:
+  palette:
+    deep-green: "#2c5a43" # accent: cover ground, labels, large numbers, subheading
+    highlighter: "#b9dcc3" # the only emphasis
+    pale-green: "#d3dfd5" # pale area, text on the green ground
+    ink: "#1a231d" # text and pictograms
+    ground: "#ecf0eb" # slide ground
+    muted: "#56645a" # page number, source line
+    warning-red: "#c8323f" # warning slide only (heading, tag); 4.6:1 on ground
+    pale-red: "#f8e1df" # warning slide only (area behind the warning text)
+
+    # Bootstrap color aliases
+    green: deep-green
+    red: warning-red
+
+  background: ground
+  foreground: ink
+  primary: deep-green
+  danger: warning-red
+
+typography:
+  fonts:
+    - family: M PLUS 1
+      source: google
+      weight: [500, 800]
+    - family: BIZ UDPGothic
+      source: google
+      weight: [400, 700]
+    - family: M PLUS 1 Code
+      source: google
+      weight: [400, 700]
+  base:
+    family: BIZ UDPGothic
+    weight: 400
+    line-height: 1.6
+  headings:
+    family: M PLUS 1
+    weight: 800
+    color: ink
+    line-height: 1.2
+  link:
+    color: deep-green
+    decoration: underline

@@ -1,0 +1,284 @@
+/*-- scss:defaults --*/
+// Sizes are px on the 1920x1080 canvas set in the deck's YAML
+// (see 3_Resources/notes/slide-style.md for the size table).
+$presentation-font-size-root: 41px;
+$presentation-h2-font-size: 83px;
+$presentation-heading-text-transform: none;
+$presentation-heading-letter-spacing: 0;
+
+/*-- scss:rules --*/
+$margin: 100px;
+
+.reveal .slides section {
+  box-sizing: border-box;
+  height: 100%;
+  padding: $margin;
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2 {
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 800;
+}
+
+.reveal h2 {
+  margin: 0;
+}
+
+// Subheading: one line under the heading
+.reveal .sub {
+  display: block;
+  margin-top: 15px;
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.35;
+  color: $brand-deep-green;
+}
+
+// Section tag, top right
+.reveal .tag {
+  position: absolute;
+  top: $margin;
+  right: $margin;
+  padding: 13px 25px;
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 800;
+  font-size: 29px;
+  line-height: 1;
+  background: $brand-ink;
+  color: $brand-ground;
+}
+
+// Body block sits at the bottom of the content area
+.reveal .body {
+  position: absolute;
+  left: $margin;
+  right: $margin;
+  bottom: $margin;
+  display: grid;
+  gap: 38px;
+}
+
+.reveal .body p {
+  margin: 0;
+}
+
+// The only emphasis: highlighter over the lower part of the line.
+// Class `hl`, not `mark`: Bootstrap's .mark paints a full yellow block.
+.reveal .hl {
+  background: linear-gradient(transparent 56%, $brand-highlighter 56%);
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+// Item labels (a heading role, not emphasis)
+.reveal .pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 23px 38px;
+}
+
+.reveal .lab {
+  display: inline-block;
+  padding: 15px 27px;
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.3;
+  background: $brand-deep-green;
+  color: #ffffff;
+}
+
+// Large number with caption and source
+.reveal .big {
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 800;
+  font-size: 211px;
+  line-height: 1;
+  color: $brand-deep-green;
+}
+
+.reveal .unit {
+  margin-left: 12px;
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 800;
+  font-size: 65px;
+}
+
+.reveal .cap {
+  font-size: 35px;
+  line-height: 1.5;
+}
+
+.reveal .src {
+  font-size: 25px;
+  color: $brand-muted;
+}
+
+// Code blocks: caption size on the pale area, no syntax colors (same as the
+// Typst version of the style; code is not in the size table and the caption
+// is the nearest element that may sit below the body size).
+.reveal pre {
+  width: 100%;
+  margin: 0;
+  box-shadow: none;
+  font-size: 35px;
+  line-height: 1.45;
+}
+
+.reveal pre code {
+  max-height: none;
+  padding: 24px;
+  font-family: "M PLUS 1 Code", ui-monospace, Menlo, monospace;
+  background: $brand-pale-green;
+  color: $brand-ink;
+}
+
+.reveal p code,
+.reveal .notes code {
+  font-family: "M PLUS 1 Code", ui-monospace, Menlo, monospace;
+  font-size: 1em;
+  color: inherit;
+  background: transparent;
+}
+
+// Warning slide: the only place red appears
+.reveal section.warning h2,
+.reveal section.warning .sub {
+  color: $brand-warning-red;
+}
+
+.reveal section.warning .sub {
+  color: $brand-ink;
+}
+
+.reveal section.warning .tag {
+  background: $brand-warning-red;
+  color: #ffffff;
+}
+
+.reveal .warn {
+  display: grid;
+  gap: 23px;
+  padding: 38px 50px;
+  background: $brand-pale-red;
+}
+
+.reveal .warn p {
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 800;
+  font-size: 58px;
+  line-height: 1.35;
+}
+
+// Cover: green ground, meta line on top, title near the bottom
+.reveal .slides section#title-slide {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: #f2f5f1;
+}
+
+.reveal #title-slide .date {
+  order: -1;
+  margin: 0 0 auto 0;
+  font-size: 33px;
+  color: $brand-pale-green;
+}
+
+.reveal #title-slide .title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 108px;
+  line-height: 1.22;
+  color: #f2f5f1;
+}
+
+.reveal #title-slide .subtitle {
+  margin-top: 27px;
+  font-family: "M PLUS 1", sans-serif;
+  font-weight: 500;
+  font-size: 54px;
+  color: $brand-pale-green;
+}
+
+.reveal #title-slide .quarto-title-authors {
+  display: block;
+  margin-top: 77px;
+  font-size: 33px;
+  color: $brand-pale-green;
+}
+
+.reveal #title-slide .quarto-title-author {
+  padding-left: 0;
+}
+
+.reveal #title-slide .quarto-title-author-name {
+  font-size: 33px;
+}
+
+// Page number, bottom right
+.reveal .slide-number {
+  right: $margin;
+  bottom: 58px;
+  padding: 0;
+  font-size: 23px;
+  background: transparent;
+  color: $brand-muted;
+}
+
+// Background mark: a faint icon behind a slide about one tool or service
+// (slide-style.md, Tokens > Icons; adopted 2026-11-28). Put the div before
+// .body in the source so the text paints over it. A fixed px box on the
+// 1080px canvas: top: 50% with a transform put the mark low and cut it off
+// in the PDF printed from Chrome.
+$watermark-size: 620px;
+
+.reveal .watermark {
+  position: absolute;
+  right: $margin;
+  top: (1080px - $watermark-size) / 2;
+  width: $watermark-size;
+  height: $watermark-size;
+  color: $brand-deep-green;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.reveal .watermark p {
+  margin: 0;
+  line-height: 0;
+}
+
+.reveal .watermark svg.icon {
+  display: block;
+  width: $watermark-size;
+  height: $watermark-size;
+}
+
+// Photo beside the body text: right half of the content area, bottom-aligned
+// with the body. Added for the Japan.R 2026 deck (not in the vault copy).
+// Put the div before .body in the source.
+.reveal .photo {
+  position: absolute;
+  right: $margin;
+  bottom: $margin;
+  width: 780px;
+}
+
+.reveal .photo p,
+.reveal .photo figure,
+.reveal .photo .quarto-figure {
+  margin: 0;
+}
+
+.reveal .photo img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
